@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Banco do Aluno via GET</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <div>
+        <h1>Banco do Aluno via GET</h1>
+      </div>
+    </header>
+
+    <section class="card grid two-columns">
+      <div>
+        <h2>1. Identificação do aluno</h2>
+        <label for="ra">RA do aluno</label>
+        <input type="text" id="ra" placeholder="123456" />
+        <span class="help">O RA identifica o banco pessoal do aluno na API.</span>
+      </div>
+      <div>
+        <h2>2. Configuração de listagem</h2>
+        <label for="limit">Limite de itens</label>
+        <input type="number" id="limit" min="1" max="100" value="20" />
+        <span class="help">Máximo 100 itens por consulta.</span>
+      </div>
+    </section>
+
+    <section class="card actions">
+      <button id="btnList">Listar itens do aluno</button>
+      <button id="btnClear" class="danger">Limpar banco do aluno</button>
+    </section>
+
+    <section class="card grid two-columns">
+      <div>
+        <h2>Criar novo item</h2>
+        <label for="createName">Nome</label>
+        <input type="text" id="createName" placeholder="João" />
+        <label for="createAddress">Endereço</label>
+        <input type="text" id="createAddress" placeholder="Rua ABC, 123" />
+        <label for="createPhone">Telefone</label>
+        <input type="text" id="createPhone" placeholder="(11) 99999-9999" />
+        <button id="btnCreate">Criar item</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>ID do item</h2>
+      <label for="itemId">ID do item</label>
+      <input type="text" id="itemId" placeholder="abc1" />
+      <span class="help">Use este ID para PUT/PATCH/DELETE.</span>
+      <button id="btnDelete" class="danger">Excluir item</button>
+    </section>
+
+    <section class="card grid two-columns">
+      <div>
+        <h2>Substituir item (PUT)</h2>
+        <label for="putName">Nome</label>
+        <input type="text" id="putName" placeholder="João" />
+        <label for="putAddress">Endereço</label>
+        <input type="text" id="putAddress" placeholder="Rua ABC, 123" />
+        <label for="putPhone">Telefone</label>
+        <input type="text" id="putPhone" placeholder="(11) 99999-9999" />
+        <button id="btnPut">Substituir item</button>
+      </div>
+      <div>
+        <h2>Atualizar parcialmente (PATCH)</h2>
+        <label for="patchName">Nome</label>
+        <input type="text" id="patchName" placeholder="João" />
+        <label for="patchAddress">Endereço</label>
+        <input type="text" id="patchAddress" placeholder="Rua ABC, 123" />
+        <label for="patchPhone">Telefone</label>
+        <input type="text" id="patchPhone" placeholder="(11) 99999-9999" />
+        <button id="btnPatch">Atualizar parcialmente</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="status-bar">
+        <span id="status">Pronto para usar.</span>
+      </div>
+      <div class="result-grid">
+        <div>
+          <h2>Itens / Detalhes</h2>
+          <div id="itemResult" class="item-result">Nenhuma consulta ainda.</div>
+        </div>
+        <div>
+          <h2>Resposta em JSON</h2>
+          <pre id="output">Clique em um botão para ver a resposta aqui.</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
